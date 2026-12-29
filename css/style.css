@@ -8,7 +8,7 @@
 }
 :root:lang(ru) { --head: var(--text); }
 * { box-sizing: border-box; margin: 0; }
-html, body { height: 100%; overflow: hidden; background: #93b56c; }
+html, body { height: 100%; overflow: hidden; background: #000; } /* на iPhone этот фон виден полосой у края экрана, где сайту рисовать нельзя: чёрный сливается с рамкой телефона */
 body { font: 16px/1.45 var(--text); color: var(--ink); -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
