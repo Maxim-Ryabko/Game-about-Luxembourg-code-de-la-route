@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1560a8">
+<title>Driving in Luxembourg</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 3 97 50 50 97 3 50Z' fill='%23fff' stroke='%2316222e' stroke-width='3'/%3E%3Cpath d='M50 18 82 50 50 82 18 50Z' fill='%23f6c52b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LuxDrive">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>
+// Установка на телефон и игра без интернета: работает только с сайта (https) или с localhost, из папки просто пропускается
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname))) addEventListener('load', () => navigator.serviceWorker.register('service-worker.js', { updateViaCache: 'none' }).catch(() => 0));
+</script>
+</head>
+<body class="menu">
+<canvas id="road" aria-hidden="true"></canvas>
+<div id="plate" aria-hidden="true"><span></span></div>
+
+<main id="start" class="panel">
+  <div class="langs" id="langs" role="group"></div>
+  <h1 data-t="title"></h1>
+  <p class="sub" data-t="sub"></p>
+  <fieldset>
+    <legend data-t="trip"></legend>
+    <div class="len" id="len"></div>
+  </fieldset>
+  <button class="go" id="go" data-t="start"></button>
+  <button class="ghost wide" id="park" data-t="park"></button>
+  <p class="seen" id="seen"></p>
+  <p class="note" data-t="note"></p>
+</main>
+
+<section id="card" class="panel" aria-live="polite">
+  <header>
+    <ol class="dots" id="dots"></ol>
+    <button class="quit" id="quit" data-t="quit"></button>
+  </header>
+  <div class="body" id="body"></div>
+</section>
+
+<section id="end" class="panel"></section>
+
+<section id="levels" class="panel"></section>
+<div id="hudTop">
+  <button id="pkBack" data-t="levels"></button>
+  <div class="job"><b id="pkName"></b><span id="pkTask"></span><small><i id="pkPlace"></i><i id="pkT" aria-live="polite"></i><i id="pkS"></i></small></div>
+  <button id="pkAgain" data-t="retry"></button>
+</div>
+<div id="pad">
+  <div id="wheel"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#16222e" stroke-width="13"/><path d="M12 56h32l8-10h16l8 10h32M60 70v38" fill="none" stroke="#16222e" stroke-width="11"/><circle cx="60" cy="60" r="14" fill="#16222e"/><path d="M60 6v9" stroke="#f6c52b" stroke-width="7"/></svg></div>
+  <div id="pedals"><button id="pkf" data-a="fwd"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8v32M10 22 24 8l14 14"/></svg></button><button id="pkr" data-a="bwd"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 40V8M10 26l14 14 14-14"/></svg></button></div>
+</div>
+<p id="pkKeys" data-t="keys"></p>
+<section id="pdone" class="panel" aria-live="polite"></section>
+
+<script src="js/i18n.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/answers.js"></script>
+<script src="js/situations-1.js"></script>
+<script src="js/situations-2.js"></script>
+<script src="js/situations-3.js"></script>
+<script src="js/situations-4.js"></script>
+<script src="js/situations-5.js"></script>
+<script src="js/situations-6.js"></script>
+<script src="js/signs.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/game.js"></script>
+<script src="js/park-core.js"></script>
+<script src="js/parking.js"></script>
+</body>
+</html>
