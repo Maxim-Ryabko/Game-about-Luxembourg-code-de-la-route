@@ -64,7 +64,7 @@
   function sim(dt) {
     P.live(lv, car, dt); shake = Math.max(0, shake - dt * 4); cool = Math.max(0, cool - dt); if (state !== 'play') { P.step(car, 0, true, 0); return; } clock += dt;
     const f = keys.f || press.has('f'), r = keys.r || press.has('r'); gas = f && !r ? 1 : r && !f ? -1 : 0; brake = !!keys.b || !!(f && r); if (gas) gear = gas;
-    const s = (keys.d ? 1 : 0) - (keys.l ? 1 : 0); if (s) car.st = P.clamp(car.st + s * 1.15 * dt * (car.st * s < 0 ? 1.7 : 1), -C.STEER, C.STEER); else if (!wheelHeld && Math.abs(car.v) > 3) car.st -= Math.sign(car.st) * Math.min(Math.abs(car.st), dt * .95 * Math.abs(car.v) / 78);
+    const s = (keys.d ? 1 : 0) - (keys.l ? 1 : 0); if (s) car.st = P.clamp(car.st + s * 1.15 * dt * (car.st * s < 0 ? 1.7 : 1), -C.STEER, C.STEER); else if (!wheelHeld) car.st -= Math.sign(car.st) * Math.min(Math.abs(car.st), dt * 1.8 * Math.min(1, Math.abs(car.v) / 26)); // руль отпущен: на ходу колёса сами встают прямо, на месте — нет
     Object.assign(prev, car); P.step(car, gas, brake, dt);
     if (car.v) { const o = P.touch(lv, car); if (o && !((o.kind === 'ped' || o.kind === 'traffic') && P.hit(P.body(prev), o))) bump(o); }
     const d = Math.abs(car.v) > 7 ? Math.sign(car.v) : 0; if (d && dir && d !== dir) { shifts++; hud(); } if (d) dir = d;
